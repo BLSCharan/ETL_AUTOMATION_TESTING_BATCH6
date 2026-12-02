@@ -21,7 +21,7 @@ try:
     sql_connection = pyodbc.connect(
         "DRIVER={ODBC Driver 17 for SQL Server};"
         "SERVER=localhost\\SQLEXPRESS;"
-        "DATABASE=ETL_DB;"
+        "DATABASE=****;"
         "Trusted_Connection=yes;"
     )
     logging.info("Connected to SQL Server Successfully")
