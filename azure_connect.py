@@ -8,8 +8,8 @@
 #
 # AZURE_SERVER = "charan-etl-sql-2026.database.windows.net"
 # AZURE_DATABASE = "ETL_DB"
-# AZURE_USERNAME = "azureadmin"
-# AZURE_PASSWORD = "06082004@As"
+# AZURE_USERNAME = "*****"
+# AZURE_PASSWORD = "******"
 #
 #
 # # =========================================================
