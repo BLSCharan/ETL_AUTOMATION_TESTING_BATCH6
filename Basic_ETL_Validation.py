@@ -36,7 +36,7 @@ except Exception as e:
 try:
     az_connection = pyodbc.connect(
         "DRIVER={ODBC Driver 18 for SQL Server};"
-        "SERVER=charan-etl-sql-2026.database.windows.net;"
+        "SERVER=tcp:charan-etl-ssms-azure-2026.database.windows.net,1433;"
         "DATABASE=ETL_DB;"
         "UID=azureadmin;"
         "PWD=06082004@As;"
@@ -81,7 +81,7 @@ def validate_counts():
     logging.info(f"Source Count: {source_count}")
     logging.info(f"Target Count: {target_count}")
 
-    if source_count == target_count: #10=5
+    if source_count == target_count: #11=10
         logging.info("Row Count Validation Passed")
     else:
         logging.error("Row Count Validation Failed")
@@ -142,8 +142,8 @@ def validate_data_mismatch(primary_key):
 
         #Trim string columns (Pandas 2/3 safe)
         for col in df_source.select_dtypes(include=["object", "string"]).columns:
-            df_source[col] = df_source[col].str.strip()
-            df_target[col] = df_target[col].str.strip()
+                df_source[col] = df_source[col].str.strip()
+                df_target[col] = df_target[col].str.strip()
 
         #Merge source & target
         merged = df_source.merge(
@@ -157,7 +157,7 @@ def validate_data_mismatch(primary_key):
         print("Merged shape:", merged.shape)
 
         #Missing Records
-        missing_in_target = merged[merged["_merge"] == "left_only"]
+        missing_in_target = merged[ merged["_merge"] == "left_only"]
         print(missing_in_target.empty)
         missing_in_source = merged[merged["_merge"] == "right_only"]
         print(missing_in_source.empty)
@@ -194,6 +194,7 @@ def validate_data_mismatch(primary_key):
                   ==
                   common_records[target_col].fillna("NULL").astype(str))
             ]
+
             print('-------------------------------------------------------------')
             print(common_records)
             print(common_records[source_col])

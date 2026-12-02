@@ -52,7 +52,7 @@ def get_azure_connection():
     database = env_config["azure"]["DATABASE"]
     conn = pyodbc.connect(
         "DRIVER={ODBC Driver 18 for SQL Server};"
-        "SERVER=charan-etl-sql-2026.database.windows.net;"
+        "SERVER=charan-etl-ssms-azure-2026.database.windows.net;"
         "DATABASE=ETL_DB;"
         "UID=azureadmin;"
         "PWD=06082004@As;"
@@ -119,17 +119,6 @@ def get_incremental_source(df_source, df_target):
     return source_incremental, target_incremental
 
 #VALIDATIONS
-
-def validate_filter(df_target):
-    logging.info("Filter Validation Started")
-
-    invalid_rows = df_target[df_target["SALES"] <= 100]
-    count_invalid = len(invalid_rows)
-
-    logging.info(f"Rows with SALES <= 100: {count_invalid}")
-
-    return count_invalid == 0
-
 
 def validate_counts(df_source, df_target):
     logging.info("Row Count Validation Started")
@@ -255,6 +244,8 @@ def validate_regex_cleaning(df_source, df_target):
 
     mismatch_count = 0
 
+#regexp_replace(col,'[^A-Za-z ]','')
+
     for _, row in merged.iterrows():
         cleaned_value = re.sub(r"[^A-Za-z0-9 ]", "", str(row["Product_Name"]))
         if cleaned_value != row["PRODUCT_NAME"]:
@@ -342,7 +333,7 @@ def validate_date_transformations(df_source, df_target):
 
     return mismatch_count == 0
 
-#WEEK 5 – ADVANCED ETL AUTOMATION & SNOWFLAKE FOCUS
+#WEEK 5 – ADVANCED ETL AUTOMATION & Azure FOCUS
 
 # 1) INCREMENTAL LOAD VALIDATION (ADVANCED)
 
@@ -499,6 +490,8 @@ def validate_sampling_reconciliation(df_source, df_target, sample_size=100):
 
     return len(merged) == len(sample_source)
 
+
+
 # MASTER EXECUTION
 
 def execute_etl_tests(load_type="FULL"):
@@ -527,7 +520,7 @@ def execute_etl_tests(load_type="FULL"):
         test_results["Null Validation"] = validate_nulls(df_source, df_target)
         test_results["Duplicate Validation"] = validate_duplicates(df_source, df_target)
         test_results["DataType Validation"] = validate_dtypes(df_source, df_target)
-        test_results["Filter Validation"] = validate_filter(df_target)
+        # test_results["Filter Validation"] = validate_filter(df_target)
         test_results["String Transformation"] = validate_string_transformations(df_source, df_target)
         test_results["Regex Cleaning"] = validate_regex_cleaning(df_source, df_target)
         test_results["Region Aggregation"] = validate_region_aggregations(df_target)

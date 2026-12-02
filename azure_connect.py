@@ -53,7 +53,7 @@ try:
 
     connection = pyodbc.connect(
         "DRIVER={ODBC Driver 18 for SQL Server};"
-        "SERVER=charan-etl-sql-2026.database.windows.net;"
+        "SERVER=tcp:charan-etl-ssms-azure-2026.database.windows.net,1433;"
         "DATABASE=ETL_DB;"
         "UID=azureadmin;"
         "PWD=06082004@As;"
@@ -150,3 +150,8 @@ finally:
         connection.close()
 
     print("Connection Closed")
+
+
+
+
+

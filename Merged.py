@@ -24,6 +24,8 @@ print(df_target)
 # b = df_source.compare(df_target)
 # print(b)
 
+#select t1.id,t2.id from t1 inner join t2 on t1.id=t2.id
+#full outer,left right inner
 
 # Merge
 merged = df_source.merge(
@@ -33,8 +35,6 @@ merged = df_source.merge(
     suffixes=("_source", "_target"),
     indicator=True
 )
-
-#SELECT * FROM T1 LEFT JOIN T2 ON ID=ID AND
 
 print("Merged Data:")
 print(merged)

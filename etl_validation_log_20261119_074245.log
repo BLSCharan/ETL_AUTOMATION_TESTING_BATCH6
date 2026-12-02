@@ -1,0 +1,39 @@
+2026-11-19 07:42:45,124 - INFO - ETL Validation Process Started
+2026-11-19 07:42:45,635 - INFO - Connected to SQL Server Successfully
+2026-11-19 07:42:47,955 - INFO - Data loaded into Pandas DataFrames successfully
+2026-11-19 07:42:47,955 - INFO - Source Count: 11
+2026-11-19 07:42:47,955 - INFO - Target Count: 10
+2026-11-19 07:42:47,955 - ERROR - Row Count Validation Failed
+2026-11-19 07:42:47,955 - INFO - Column Validation Passed
+2026-11-19 07:42:47,972 - INFO - Source Null Counts:
+id      0
+name    1
+city    1
+age     1
+dtype: int64
+2026-11-19 07:42:47,975 - INFO - Target Null Counts:
+id      0
+name    0
+city    0
+age     0
+dtype: int64
+2026-11-19 07:42:48,004 - INFO - Source Duplicate Rows: 0
+2026-11-19 07:42:48,006 - INFO - Target Duplicate Rows: 0
+2026-11-19 07:42:48,007 - INFO - Source Data Types:
+id        int64
+name     object
+city     object
+age     float64
+dtype: object
+2026-11-19 07:42:48,036 - INFO - Target Data Types:
+id       int64
+name    object
+city    object
+age      int64
+dtype: object
+2026-11-19 07:42:48,116 - ERROR - Records missing in Target:
+    id name_source city_source  age_source name_target city_target  age_target     _merge
+10  11        None        None         NaN         NaN         NaN         NaN  left_only
+2026-11-19 07:42:48,243 - INFO - No Data Mismatches Found
+2026-11-19 07:42:48,412 - INFO - Connections Closed Successfully
+2026-11-19 07:42:48,412 - INFO - ETL Validation Process Completed

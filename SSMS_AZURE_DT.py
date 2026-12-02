@@ -1,7 +1,7 @@
 import pandas as pd
 
-from sql_server import get_sql_server_engine
-from ETL_AT_SSMS_AZURE.azure_connect import get_azure_sql_engine
+from ssms_connect import get_ssms_sql_engine
+from az_connect import get_azure_sql_engine
 
 
 # ---------------------------------
@@ -10,7 +10,7 @@ from ETL_AT_SSMS_AZURE.azure_connect import get_azure_sql_engine
 
 def extract_data():
 
-    engine = get_sql_server_engine()
+    engine = get_ssms_sql_engine()
 
     data = pd.read_sql(
         "SELECT * FROM dbo.superstore_raw",

@@ -65,7 +65,7 @@ try:
 
     cursor.execute(
         "INSERT INTO customers VALUES (?, ?, ?, ?)",
-        (10, 'cherry', 'mumbai', 22)
+        (11, 'cherry', 'mumbai', 22)
     )
 
     # Save the inserted record permanently
@@ -105,3 +105,6 @@ finally:
 
     cursor.close()
     connection.close()
+
+
+

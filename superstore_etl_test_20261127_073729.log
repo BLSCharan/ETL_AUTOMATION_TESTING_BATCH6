@@ -1,0 +1,58 @@
+2026-11-27 07:37:29,255 | INFO | ========== ETL TEST EXECUTION STARTED ==========
+2026-11-27 07:37:29,255 | INFO | Execution Started | Load Type: FULL
+2026-11-27 07:37:29,637 | INFO | SQL Server Connection Established | ENV: DEV
+2026-11-27 07:37:30,654 | INFO | Azure Connection Established | ENV: DEV
+2026-11-27 07:37:31,992 | INFO | Source Rows Loaded: 9994
+2026-11-27 07:37:33,058 | INFO | Target Rows Loaded: 3765
+2026-11-27 07:37:33,059 | INFO | ---- FULL LOAD VALIDATION STARTED ----
+2026-11-27 07:37:33,085 | INFO | Filtered Source Rows (>100): 3765
+2026-11-27 07:37:33,085 | INFO | Target Rows: 3765
+2026-11-27 07:37:33,087 | INFO | FULL LOAD VALIDATION PASSED
+2026-11-27 07:37:33,088 | INFO | Row Count Validation Started
+2026-11-27 07:37:33,088 | INFO | Source Count: 9994
+2026-11-27 07:37:33,088 | INFO | Target Count: 3765
+2026-11-27 07:37:33,089 | INFO | Column Validation Started
+2026-11-27 07:37:33,089 | INFO | Missing Columns: set()
+2026-11-27 07:37:33,089 | INFO | Extra Columns: {'product_prefix', 'product_name_length', 'order_year', 'min_region_sales', 'year_month', 'avg_region_profit', 'order_month', 'total_region_sales', 'order_day', 'max_region_sales', 'shipping_days', 'load_dt', 'total_region_orders', 'order_weekday', 'total_region_profit'}
+2026-11-27 07:37:33,089 | INFO | Null Validation Started
+2026-11-27 07:37:33,116 | INFO | Source Null Count: 0
+2026-11-27 07:37:33,116 | INFO | Target Null Count: 0
+2026-11-27 07:37:33,116 | INFO | Duplicate Validation Started
+2026-11-27 07:37:33,191 | INFO | Source Duplicate Rows: 0
+2026-11-27 07:37:33,191 | INFO | Target Duplicate Rows: 0
+2026-11-27 07:37:33,192 | INFO | DataType Validation Started
+2026-11-27 07:37:33,195 | INFO | DataType Mismatch Columns: []
+2026-11-27 07:37:33,195 | INFO | String Transformation Validation Started
+2026-11-27 07:37:34,033 | INFO | String Transformation Mismatch Count: 0
+2026-11-27 07:37:34,041 | INFO | Regex Cleaning Validation Started
+2026-11-27 07:37:34,544 | INFO | Regex Cleaning Mismatch Count: 0
+2026-11-27 07:37:34,549 | INFO | Region Aggregation Validation Started
+2026-11-27 07:37:35,121 | INFO | Region Aggregation Mismatch Count: 0
+2026-11-27 07:37:35,125 | INFO | Date Transformation Validation Started
+2026-11-27 07:37:37,294 | INFO | Date Transformation Mismatch Count: 0
+2026-11-27 07:37:37,298 | INFO | Aggregate Reconciliation Started
+2026-11-27 07:37:37,303 | INFO | Filtered Source Sales Sum: 2101361.791
+2026-11-27 07:37:37,303 | INFO | Target Sales Sum: 2101361.7909999997
+2026-11-27 07:37:37,304 | INFO | Filtered Source Sales Sum round: 2101361.79
+2026-11-27 07:37:37,304 | INFO | Target Sales Sum round: 2101361.79
+2026-11-27 07:37:37,306 | INFO | Simple Reconciliation Started
+2026-11-27 07:37:37,312 | INFO | Filtered Source Count: 3765
+2026-11-27 07:37:37,312 | INFO | Target Count: 3765
+2026-11-27 07:37:37,312 | INFO | Missing In Target: 0
+2026-11-27 07:37:37,313 | INFO | Extra In Target: 0
+2026-11-27 07:37:37,314 | INFO | Sampling Reconciliation Started
+2026-11-27 07:37:37,323 | INFO | Sample Rows Compared: 100
+2026-11-27 07:37:37,324 | ERROR | Row Count : FAILED
+2026-11-27 07:37:37,324 | INFO | Column Validation : PASSED
+2026-11-27 07:37:37,324 | INFO | Null Validation : PASSED
+2026-11-27 07:37:37,324 | INFO | Duplicate Validation : PASSED
+2026-11-27 07:37:37,324 | INFO | DataType Validation : PASSED
+2026-11-27 07:37:37,324 | INFO | String Transformation : PASSED
+2026-11-27 07:37:37,324 | INFO | Regex Cleaning : PASSED
+2026-11-27 07:37:37,325 | INFO | Region Aggregation : PASSED
+2026-11-27 07:37:37,325 | INFO | Date Validation : PASSED
+2026-11-27 07:37:37,325 | INFO | Aggregate Reconciliation : PASSED
+2026-11-27 07:37:37,325 | INFO | Hash Reconciliation : PASSED
+2026-11-27 07:37:37,325 | INFO | Sampling Reconciliation : PASSED
+2026-11-27 07:37:37,325 | INFO | OVERALL ETL TEST FAILED
+2026-11-27 07:37:37,503 | INFO | ========== ETL TEST EXECUTION COMPLETED ==========
