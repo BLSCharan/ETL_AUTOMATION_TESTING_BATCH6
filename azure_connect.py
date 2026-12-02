@@ -7,7 +7,7 @@
 # # =========================================================
 #
 # AZURE_SERVER = "charan-etl-sql-2026.database.windows.net"
-# AZURE_DATABASE = "ETL_DB"
+# AZURE_DATABASE = "***"
 # AZURE_USERNAME = "*****"
 # AZURE_PASSWORD = "******"
 #
